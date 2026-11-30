@@ -53,6 +53,11 @@ depends only on two interfaces: `PatchValidator` (the shape of
 `sandbox.validator.Validator.validate`) and `Repairer.propose(RepairRequest)`, which
 returns a `RepairOutcome` and receives the remaining allowances. Outcomes map as follows:
 
+`repair/search_replace.py` parses a model's SEARCH/REPLACE edit blocks (a file
+path, the exact old lines, the new lines) into `SearchReplaceBlock` records and
+raises `SearchReplaceParseError` with a line-numbered message for malformed
+replies. It does not read files or build diffs yet.
+
 | Situation | Run status | Attempt status |
 | --- | --- | --- |
 | Validator returns `verified` | `verified` (writes `final_patch.diff`) | `tests_passed` |
