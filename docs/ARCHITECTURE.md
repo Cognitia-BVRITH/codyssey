@@ -16,7 +16,6 @@ looks symbols up by short or qualified name. Unparseable files are listed in
 `index.errors` instead of stopping the scan. Nested functions, call relationships,
 and per-commit caching are not implemented yet.
 
-<<<<<<< HEAD
 `budget.py` provides `BudgetGuard`, which the orchestrator uses to stop a run on the
 first exhausted limit: wall-clock time, attempts, total tokens, provider requests, or
 estimated cost. Usage from every repair outcome is charged, including outcomes with no
@@ -75,17 +74,13 @@ the repair component behind `Repairer`.
 validation and repair code can be integrated before the real pieces exist. The fake
 validator, like the real one, requires a new evidence directory.
 
-Repository ingestion, localization ranking, repair generation, Docker execution,
-the API, and the dashboard are planned and are not implemented.
-=======
 `repository/checkout.py` creates exact-commit detached checkouts. `sandbox/`
 provides supplied-patch checks, JUnit evidence validation, and a Docker CLI
 executor. See [validation](VALIDATION.md) for the API, restrictions, verification
 status, and remaining work. Container execution is unverified locally.
 
-Localization ranking, repair generation, persistence, the API, and the dashboard
-are planned and are not implemented.
->>>>>>> origin/main
+Localization ranking, repair generation, the API, and the dashboard are planned and
+are not implemented.
 
 ## Planned flow
 
