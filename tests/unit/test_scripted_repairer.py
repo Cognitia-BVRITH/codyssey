@@ -1,6 +1,5 @@
 import subprocess
 from pathlib import Path
-from typing import cast
 
 import pytest
 
@@ -22,8 +21,7 @@ voting.py
 
 BAD_REPLY = GOOD_REPLY.replace("age > 18", "age > 21")
 
-# These tests do not read the budget, so a placeholder is enough.
-NO_BUDGET = cast(Remaining, None)
+BUDGET = Remaining(attempts=5, tokens=300_000, llm_requests=10, seconds=1200.0, cost_usd=None)
 
 
 def git(*args: str, cwd: Path) -> str:
@@ -59,7 +57,7 @@ def task(tmp_path: Path) -> Task:
 
 
 def request(task: Task, number: int = 1) -> RepairRequest:
-    return RepairRequest(task, number, None, NO_BUDGET)
+    return RepairRequest(task, number, None, BUDGET)
 
 
 def test_checkout_is_cloned_once_and_reused(task: Task, tmp_path: Path) -> None:

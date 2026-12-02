@@ -8,6 +8,7 @@ import difflib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
+from codyssey.repair.rules import protected_path_reason
 from codyssey.repair.search_replace import SearchReplaceBlock
 
 
@@ -100,6 +101,9 @@ def build_patch(repo: Path, blocks: list[SearchReplaceBlock]) -> BuiltPatch:
     updated: dict[str, str] = {}
     for block in blocks:
         path = PurePosixPath(block.path).as_posix()
+        reason = protected_path_reason(path)
+        if reason:
+            raise PatchBuildError(f"{path}: {reason}")
         if path not in originals:
             originals[path] = updated[path] = _read_source(repo, path)
         updated[path] = apply_block(updated[path], block)
