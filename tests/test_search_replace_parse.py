@@ -95,6 +95,22 @@ def test_multi_line_blocks_keep_every_line_and_indentation() -> None:
     assert block.search == "if x:\n    y = 1\n"
     assert block.replace == "if x:\n    y = 2\n    z = 3\n"
 
+def test_blank_line_inside_search_is_kept() -> None:
+    reply = (
+        "a.py\n"
+        "<<<<<<< SEARCH\n"
+        "a = 1\n"
+        "\n"
+        "b = 2\n"
+        "=======\n"
+        "c = 3\n"
+        ">>>>>>> REPLACE\n"
+    )
+
+    (block,) = parse_blocks(reply)
+
+    assert block.search == "a = 1\n\nb = 2\n"
+    assert block.replace == "c = 3\n"
 
 @pytest.mark.parametrize(
     ("reply", "message"),
