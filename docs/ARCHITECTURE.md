@@ -99,6 +99,12 @@ model reply, builds the patch, and returns a `RepairOutcome`. Any parse or build
 problem becomes a `rejection_reason` instead of an exception, and the given usage
 is kept so rejected attempts still count against the budget.
 
+`repair/scripted.py` provides `ScriptedReplyRepairer`, an implementation of the
+orchestrator's `Repairer` interface that replays canned model replies through the
+real parser and diff builder against a cached, read-only checkout of the task's
+repository (`checkout_for`). It lets orchestration and validation be tested end to
+end without a provider.
+
 ## Planned flow
 
 ```text
