@@ -165,10 +165,25 @@ def test_search_text_that_matches_twice_is_rejected(repo: Path) -> None:
 
 
 @pytest.mark.parametrize("path", ["../outside.py", "missing.py", "sub\\a.py"])
-def test_paths_outside_the_repo_or_missing_are_rejected(repo: Path, path: str) -> None:
-    write(repo.parent / "outside.py", "x = 1\n")
-
+def test_missing_files_are_rejected(repo: Path, path: str) -> None:
     with pytest.raises(PatchBuildError, match="not an existing file"):
+        build_patch(repo, [block("missing.py", "x = 1\n", "x = 2\n")])
+
+
+@pytest.mark.parametrize("path", ["../outside.py", "sub\\a.py", "/etc/passwd"])
+def test_unsafe_paths_are_rejected(repo: Path, path: str) -> None:
+    (repo.parent / "outside.py").write_text("x = 1\n", encoding="utf-8")
+
+    with pytest.raises(PatchBuildError, match="unsafe path"):
+        build_patch(repo, [block(path, "x = 1\n", "x = 2\n")])
+
+
+@pytest.mark.parametrize("path", ["test_voting.py", "tests/helpers.py", "pyproject.toml"])
+def test_test_and_config_files_are_rejected_even_when_they_exist(repo: Path, path: str) -> None:
+    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+    write(repo / path, "x = 1\n")
+
+    with pytest.raises(PatchBuildError, match="cannot be edited"):
         build_patch(repo, [block(path, "x = 1\n", "x = 2\n")])
 
 

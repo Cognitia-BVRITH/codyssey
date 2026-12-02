@@ -92,7 +92,9 @@ and builds a unified diff (`a/` and `b/` prefixes, three lines of context) that
 `git apply` accepts. Each SEARCH must match whole lines exactly once; line
 endings and a missing final newline are preserved. `touched_paths` lists only
 files whose content changed, matching what the validator derives from the diff.
-Fuzzy whitespace matching and protected-path rules are not implemented here.
+Edits to tests, configuration, and hidden paths are rejected up front by
+`repair/rules.py`, which mirrors the validator's path policy (a test fails if the
+two disagree). Fuzzy whitespace matching is not implemented.
 
 `repair/reply.py` provides `outcome_from_reply(repo, reply, usage)`, which parses a
 model reply, builds the patch, and returns a `RepairOutcome`. Any parse or build
