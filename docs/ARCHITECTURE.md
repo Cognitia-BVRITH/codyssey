@@ -87,6 +87,24 @@ status, and remaining work. Container execution is unverified locally.
 Localization ranking, repair generation, the API, and the dashboard are planned and
 are not implemented.
 
+`repair/diffing.py` applies parsed blocks to files under a repository checkout
+and builds a unified diff (`a/` and `b/` prefixes, three lines of context) that
+`git apply` accepts. Each SEARCH must match whole lines exactly once; line
+endings and a missing final newline are preserved. `touched_paths` lists only
+files whose content changed, matching what the validator derives from the diff.
+Fuzzy whitespace matching and protected-path rules are not implemented here.
+
+`repair/reply.py` provides `outcome_from_reply(repo, reply, usage)`, which parses a
+model reply, builds the patch, and returns a `RepairOutcome`. Any parse or build
+problem becomes a `rejection_reason` instead of an exception, and the given usage
+is kept so rejected attempts still count against the budget.
+
+`repair/scripted.py` provides `ScriptedReplyRepairer`, an implementation of the
+orchestrator's `Repairer` interface that replays canned model replies through the
+real parser and diff builder against a cached, read-only checkout of the task's
+repository (`checkout_for`). It lets orchestration and validation be tested end to
+end without a provider.
+
 ## Planned flow
 
 ```text
