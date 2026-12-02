@@ -94,6 +94,11 @@ endings and a missing final newline are preserved. `touched_paths` lists only
 files whose content changed, matching what the validator derives from the diff.
 Fuzzy whitespace matching and protected-path rules are not implemented here.
 
+`repair/reply.py` provides `outcome_from_reply(repo, reply, usage)`, which parses a
+model reply, builds the patch, and returns a `RepairOutcome`. Any parse or build
+problem becomes a `rejection_reason` instead of an exception, and the given usage
+is kept so rejected attempts still count against the budget.
+
 ## Planned flow
 
 ```text
